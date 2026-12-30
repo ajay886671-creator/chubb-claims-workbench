@@ -142,7 +142,8 @@ dotnet test ChubbClaimsWorkbench.sln   # 21 tests covering the status machine an
 | GET | `/api/documents/{id}/download` | Download stored file |
 | GET/POST | `/api/claims/{id}/messages` | Repairer message thread |
 
-OpenAPI spec is available at `/openapi/v1.json` when the API runs in Development.
+OpenAPI spec is at `/openapi/v1.json`; an interactive **Swagger UI** is hosted at
+`/swagger` (Development only) so every endpoint can be exercised from the browser.
 
 ---
 
