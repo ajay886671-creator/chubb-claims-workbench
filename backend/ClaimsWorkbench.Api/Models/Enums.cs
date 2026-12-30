@@ -30,7 +30,7 @@ public enum ClaimPriority
 public enum Market
 {
     Mumbai,
-    Pune,
+    Zurich,
     London,
     NewYork,
     Dubai,

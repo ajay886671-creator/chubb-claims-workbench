@@ -18,7 +18,7 @@ export class DashboardComponent implements OnInit {
 
   readonly marketLabels: Record<Market, string> = {
     Mumbai: 'Mumbai',
-    Pune: 'Pune',
+    Zurich: 'Zurich',
     London: 'London',
     NewYork: 'New York',
     Dubai: 'Dubai',
@@ -44,7 +44,7 @@ export class DashboardComponent implements OnInit {
     });
   }
 
-  money(value: number, currency = 'INR'): string {
+  money(value: number, currency = 'USD'): string {
     return new Intl.NumberFormat('en-GB', {
       style: 'currency',
       currency,

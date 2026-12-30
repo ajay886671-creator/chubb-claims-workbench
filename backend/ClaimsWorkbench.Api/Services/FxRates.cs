@@ -2,25 +2,26 @@ namespace ClaimsWorkbench.Api.Services;
 
 /// <summary>
 /// Static FX rates used to normalise claim amounts into the group reporting
-/// currency (INR) for dashboard totals. These are fixed demo rates — in
+/// currency (USD) for dashboard totals. These are fixed demo rates — in
 /// production they would come from a daily treasury FX feed, and each claim
 /// would store the rate applied at transaction time for auditability.
 /// Claims themselves always keep their local settlement currency.
 /// </summary>
 public static class FxRates
 {
-    public const string BaseCurrency = "INR";
+    public const string BaseCurrency = "USD";
 
-    private static readonly IReadOnlyDictionary<string, decimal> RatesToInr =
+    private static readonly IReadOnlyDictionary<string, decimal> RatesToUsd =
         new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase)
         {
-            ["INR"] = 1m,
-            ["GBP"] = 105m,
-            ["USD"] = 84m,
-            ["AED"] = 22.8m,
-            ["SGD"] = 62m,
+            ["USD"] = 1m,
+            ["GBP"] = 1.25m,
+            ["INR"] = 0.012m,
+            ["AED"] = 0.27m,
+            ["SGD"] = 0.74m,
+            ["CHF"] = 1.12m,
         };
 
-    public static decimal ToInr(decimal amount, string currency) =>
-        amount * (RatesToInr.TryGetValue(currency, out var rate) ? rate : 1m);
+    public static decimal ToUsd(decimal amount, string currency) =>
+        amount * (RatesToUsd.TryGetValue(currency, out var rate) ? rate : 1m);
 }

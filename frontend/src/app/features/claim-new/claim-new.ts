@@ -26,7 +26,7 @@ export class ClaimNewComponent implements OnInit {
 
   readonly marketCurrency: Record<Market, string> = {
     Mumbai: 'INR',
-    Pune: 'INR',
+    Zurich: 'CHF',
     London: 'GBP',
     NewYork: 'USD',
     Dubai: 'AED',

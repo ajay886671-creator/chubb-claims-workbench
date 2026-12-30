@@ -37,7 +37,7 @@ export class ClaimsComponent implements OnInit {
 
   readonly marketLabels: Record<Market, string> = {
     Mumbai: 'Mumbai',
-    Pune: 'Pune',
+    Zurich: 'Zurich',
     London: 'London',
     NewYork: 'New York',
     Dubai: 'Dubai',

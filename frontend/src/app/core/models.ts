@@ -12,7 +12,7 @@ export type ClaimStatus =
 export type ClaimPriority = 'Low' | 'Medium' | 'High' | 'Urgent';
 export type Market =
   | 'Mumbai'
-  | 'Pune'
+  | 'Zurich'
   | 'London'
   | 'NewYork'
   | 'Dubai'

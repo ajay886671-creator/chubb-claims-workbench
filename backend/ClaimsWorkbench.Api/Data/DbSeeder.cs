@@ -8,12 +8,12 @@ namespace ClaimsWorkbench.Api.Data;
 public static class DbSeeder
 {
     private static readonly Market[] Markets =
-        [Market.Mumbai, Market.Pune, Market.London, Market.NewYork, Market.Dubai, Market.Singapore];
+        [Market.Mumbai, Market.Zurich, Market.London, Market.NewYork, Market.Dubai, Market.Singapore];
 
     private static readonly Dictionary<Market, string> MarketCurrency = new()
     {
         [Market.Mumbai] = "INR",
-        [Market.Pune] = "INR",
+        [Market.Zurich] = "CHF",
         [Market.London] = "GBP",
         [Market.NewYork] = "USD",
         [Market.Dubai] = "AED",
@@ -30,7 +30,7 @@ public static class DbSeeder
         var adjusters = new[]
         {
             new Adjuster { FullName = "Aarav Sharma", Email = "aarav.sharma@chubb.example", Phone = "+91 98200 12345" },
-            new Adjuster { FullName = "Priya Nair", Email = "priya.nair@chubb.example", Phone = "+91 98450 54321" },
+            new Adjuster { FullName = "Lukas Weber", Email = "lukas.weber@chubb.example", Phone = "+41 44 555 0199" },
             new Adjuster { FullName = "Oliver Bennett", Email = "oliver.bennett@chubb.example", Phone = "+44 7700 900123" },
             new Adjuster { FullName = "Sarah Mitchell", Email = "sarah.mitchell@chubb.example", Phone = "+1 212 555 0147" },
             new Adjuster { FullName = "Omar Al-Farsi", Email = "omar.alfarsi@chubb.example", Phone = "+971 50 123 4567" },
@@ -43,7 +43,7 @@ public static class DbSeeder
         var claimants = new[]
         {
             new Claimant { FullName = "Rajesh Patel", Email = "rajesh.patel@example.com", Phone = "+91 98110 22334", Address = "12 Linking Road, Bandra West", City = "Mumbai", PostalCode = "400050", Country = "India" },
-            new Claimant { FullName = "Sneha Kulkarni", Email = "sneha.kulkarni@example.com", Phone = "+91 98220 33445", Address = "7 FC Road, Shivajinagar", City = "Pune", PostalCode = "411005", Country = "India" },
+            new Claimant { FullName = "Lena Brunner", Email = "lena.brunner@example.com", Phone = "+41 79 555 0134", Address = "Bahnhofstrasse 42", City = "Zurich", PostalCode = "8001", Country = "Switzerland" },
             new Claimant { FullName = "James Whitfield", Email = "james.whitfield@example.com", Phone = "+44 7700 900456", Address = "18 Kensington High Street", City = "London", PostalCode = "W8 4PT", Country = "United Kingdom" },
             new Claimant { FullName = "Michael O'Connor", Email = "michael.oconnor@example.com", Phone = "+1 212 555 0199", Address = "245 W 34th Street, Apt 12B", City = "New York", PostalCode = "NY 10122", Country = "United States" },
             new Claimant { FullName = "Fatima Al-Mansoori", Email = "fatima.almansoori@example.com", Phone = "+971 52 345 6789", Address = "Villa 12, Al Wasl Road", City = "Dubai", PostalCode = "00000", Country = "UAE" },
@@ -77,15 +77,15 @@ public static class DbSeeder
             int DaysAgo, decimal Claimed, decimal Reserve, decimal Approved)[]
         {
             ("Rear-ended at roundabout on the motorway", ClaimType.Motor, ClaimStatus.Reported, ClaimPriority.High, 3, 120000m, 95000m, 0m),
-            ("Kitchen fire — smoke and water damage", ClaimType.Property, ClaimStatus.Investigation, ClaimPriority.Urgent, 16, 850000m, 620000m, 0m),
+            ("Kitchen fire — smoke and water damage", ClaimType.Property, ClaimStatus.Investigation, ClaimPriority.Urgent, 16, 78000m, 58000m, 0m),
             ("Water seepage through bedroom ceiling", ClaimType.Property, ClaimStatus.UnderReview, ClaimPriority.Medium, 6, 68000m, 52000m, 0m),
             ("Hit parked car while reversing", ClaimType.Motor, ClaimStatus.EstimatePending, ClaimPriority.Medium, 11, 54000m, 41000m, 0m),
             ("Burst pipeline — first floor bathroom", ClaimType.Property, ClaimStatus.Approved, ClaimPriority.High, 24, 195000m, 168000m, 155000m),
-            ("Side collision on airport expressway", ClaimType.Motor, ClaimStatus.PaymentIssued, ClaimPriority.High, 38, 48000m, 42000m, 42000m),
+            ("Side collision on the expressway", ClaimType.Motor, ClaimStatus.PaymentIssued, ClaimPriority.High, 38, 38000m, 33000m, 33000m),
             ("Hail damage to parked vehicles", ClaimType.Motor, ClaimStatus.Closed, ClaimPriority.Low, 55, 145000m, 130000m, 128000m),
-            ("Scratch damage in mall parking lot", ClaimType.Motor, ClaimStatus.Rejected, ClaimPriority.Low, 32, 2800m, 0m, 0m),
-            ("Windshield crack from debris on the highway", ClaimType.Motor, ClaimStatus.Reported, ClaimPriority.Low, 1, 8000m, 6500m, 0m),
-            ("Theft of laptop and documents from car", ClaimType.Property, ClaimStatus.Withdrawn, ClaimPriority.Medium, 14, 18000m, 0m, 0m),
+            ("Scratch damage in a shopping centre car park", ClaimType.Motor, ClaimStatus.Rejected, ClaimPriority.Low, 32, 950m, 0m, 0m),
+            ("Windshield crack from debris on the road", ClaimType.Motor, ClaimStatus.Reported, ClaimPriority.Low, 1, 650m, 520m, 0m),
+            ("Theft of laptop and documents from car", ClaimType.Property, ClaimStatus.Withdrawn, ClaimPriority.Medium, 14, 9500m, 0m, 0m),
         };
 
         var now = DateTime.UtcNow;

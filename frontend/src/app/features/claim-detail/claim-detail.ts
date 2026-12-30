@@ -50,7 +50,7 @@ export class ClaimDetailComponent implements OnInit {
 
   readonly marketLabels: Record<string, string> = {
     Mumbai: 'Mumbai',
-    Pune: 'Pune',
+    Zurich: 'Zurich',
     London: 'London',
     NewYork: 'New York',
     Dubai: 'Dubai',

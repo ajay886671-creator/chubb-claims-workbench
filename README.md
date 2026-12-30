@@ -1,15 +1,16 @@
 # Chubb — Claims Workbench
 
 A full-stack claims management application for insurance adjusters, built as a take-home
-assessment for Chubb CECI (Fullstack Developer — Claims). The scenario follows the brief's
-fictitious insurer, "ProtectYou Insurance".
+assessment for Chubb CECI (Fullstack Developer — Claims). Chubb is a global insurer
+headquartered in Zurich, Switzerland; the scenario follows the brief's fictitious
+insurer, "ProtectYou Insurance".
 
 Adjusters use the workbench to manage their caseload: triage incoming claims, review
 claimant and policy details, move claims through a governed status lifecycle, upload
 documents, and exchange messages with partner repairers — across six markets
-(Mumbai, Pune, London, New York, Dubai, Singapore) for both motor and property claims.
-Amounts are stored in each market's local currency (INR/GBP/USD/AED/SGD);
-dashboard totals are normalised to a base reporting currency (INR) via fixed FX
+(Mumbai, Zurich, London, New York, Dubai, Singapore) for both motor and property claims.
+Amounts are stored in each market's local currency (INR/CHF/GBP/USD/AED/SGD);
+dashboard totals are normalised to a base reporting currency (USD) via fixed FX
 rates (`Services/FxRates.cs` — production would use a daily treasury feed).
 
 ---
@@ -172,8 +173,8 @@ OpenAPI spec is at `/openapi/v1.json`; an interactive **Swagger UI** is hosted a
    under "known gaps" rather than being faked synchronously.
 7. **Local currency for settlement, base currency for reporting.** Claims store
    amounts in the market's currency (what the claimant is actually paid); the
-   dashboard converts reserves/claimed/approved totals to INR using
-   `FxRates.ToInr` so group-level exposure is a single comparable figure. The
+   dashboard converts reserves/claimed/approved totals to USD using
+   `FxRates.ToUsd` so group-level exposure is a single comparable figure. The
    rates are static for the demo — a production system would apply the daily FX
    rate at transaction time and store it on the claim for audit.
 
