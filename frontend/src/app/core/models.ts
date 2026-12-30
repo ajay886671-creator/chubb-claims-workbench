@@ -135,6 +135,7 @@ export interface Dashboard {
   outstandingLiability: number;
   totalClaimedAmount: number;
   totalApprovedAmount: number;
+  baseCurrency: string;
   highPriorityOpen: number;
   averageDaysOpen: number;
   claimsByStatus: { status: ClaimStatus; count: number }[];

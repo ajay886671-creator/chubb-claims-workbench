@@ -39,9 +39,10 @@ public class DashboardController : ControllerBase
             TotalClaims: all.Count,
             OpenClaims: open.Count,
             ClosedClaims: closed.Count,
-            OutstandingLiability: open.Sum(c => c.ReserveAmount ?? c.ClaimAmount),
-            TotalClaimedAmount: open.Sum(c => c.ClaimAmount),
-            TotalApprovedAmount: open.Sum(c => c.ApprovedAmount ?? 0),
+            OutstandingLiability: open.Sum(c => FxRates.ToInr(c.ReserveAmount ?? c.ClaimAmount, c.Currency)),
+            TotalClaimedAmount: open.Sum(c => FxRates.ToInr(c.ClaimAmount, c.Currency)),
+            TotalApprovedAmount: open.Sum(c => FxRates.ToInr(c.ApprovedAmount ?? 0m, c.Currency)),
+            BaseCurrency: FxRates.BaseCurrency,
             HighPriorityOpen: open.Count(c => c.Priority is ClaimPriority.High or ClaimPriority.Urgent),
             AverageDaysOpen: open.Count == 0 ? 0 :
                 open.Average(c => (DateTime.UtcNow - c.ReportedDate).TotalDays),

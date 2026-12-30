@@ -20,17 +20,17 @@
     <div class="card kpi highlight">
       <div class="label">Outstanding Liability</div>
       <div class="value">{{ money(d.outstandingLiability) }}</div>
-      <div class="hint">Sum of open reserves</div>
+      <div class="hint">Open reserves, {{ d.baseCurrency }} equivalent</div>
     </div>
     <div class="card kpi">
       <div class="label">Total Claimed</div>
       <div class="value">{{ money(d.totalClaimedAmount) }}</div>
-      <div class="hint">Across open claims</div>
+      <div class="hint">Open claims, {{ d.baseCurrency }} equivalent</div>
     </div>
     <div class="card kpi">
       <div class="label">Approved Exposure</div>
       <div class="value">{{ money(d.totalApprovedAmount) }}</div>
-      <div class="hint">Approved / paid to date</div>
+      <div class="hint">Approved / paid to date, {{ d.baseCurrency }}</div>
     </div>
     <div class="card kpi">
       <div class="label">High Priority Open</div>

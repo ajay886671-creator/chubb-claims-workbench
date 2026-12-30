@@ -64,6 +64,7 @@ public record DashboardDto(
     decimal OutstandingLiability,
     decimal TotalClaimedAmount,
     decimal TotalApprovedAmount,
+    string BaseCurrency,
     int HighPriorityOpen,
     double AverageDaysOpen,
     IReadOnlyList<StatusCountDto> ClaimsByStatus,
