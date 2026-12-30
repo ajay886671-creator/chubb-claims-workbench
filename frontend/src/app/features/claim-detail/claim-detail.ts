@@ -49,12 +49,12 @@ export class ClaimDetailComponent implements OnInit {
   });
 
   readonly marketLabels: Record<string, string> = {
-    UnitedKingdom: 'United Kingdom',
-    UnitedStates: 'United States',
-    Canada: 'Canada',
-    Australia: 'Australia',
-    Germany: 'Germany',
-    Singapore: 'Singapore',
+    Mumbai: 'Mumbai',
+    Delhi: 'Delhi',
+    Bengaluru: 'Bengaluru',
+    Chennai: 'Chennai',
+    Kolkata: 'Kolkata',
+    Hyderabad: 'Hyderabad',
   };
 
   readonly lookups = signal<Lookups | null>(null);
@@ -101,7 +101,7 @@ export class ClaimDetailComponent implements OnInit {
     if (value === null || value === undefined) return '—';
     return new Intl.NumberFormat('en-GB', {
       style: 'currency',
-      currency: c?.currency ?? 'GBP',
+      currency: c?.currency ?? 'INR',
       maximumFractionDigits: 0,
     }).format(value);
   }

@@ -17,12 +17,12 @@ export class DashboardComponent implements OnInit {
   readonly error = signal<string | null>(null);
 
   readonly marketLabels: Record<Market, string> = {
-    UnitedKingdom: 'United Kingdom',
-    UnitedStates: 'United States',
-    Canada: 'Canada',
-    Australia: 'Australia',
-    Germany: 'Germany',
-    Singapore: 'Singapore',
+    Mumbai: 'Mumbai',
+    Delhi: 'Delhi',
+    Bengaluru: 'Bengaluru',
+    Chennai: 'Chennai',
+    Kolkata: 'Kolkata',
+    Hyderabad: 'Hyderabad',
   };
 
   readonly statusLabels: Record<ClaimStatus, string> = {
@@ -44,7 +44,7 @@ export class DashboardComponent implements OnInit {
     });
   }
 
-  money(value: number, currency = 'GBP'): string {
+  money(value: number, currency = 'INR'): string {
     return new Intl.NumberFormat('en-GB', {
       style: 'currency',
       currency,

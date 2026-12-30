@@ -8,10 +8,7 @@ namespace ClaimsWorkbench.Api.Data;
 public static class DbSeeder
 {
     private static readonly Market[] Markets =
-        [Market.UnitedKingdom, Market.UnitedStates, Market.Canada,
-         Market.Australia, Market.Germany, Market.Singapore];
-
-    private static readonly string[] Currencies = ["GBP", "USD", "CAD", "AUD", "EUR", "SGD"];
+        [Market.Mumbai, Market.Delhi, Market.Bengaluru, Market.Chennai, Market.Kolkata, Market.Hyderabad];
 
     public static async Task SeedAsync(ClaimsDbContext db, IWebHostEnvironment env, CancellationToken ct = default)
     {
@@ -20,69 +17,58 @@ public static class DbSeeder
 
         var adjusters = new[]
         {
-            new Adjuster { FullName = "Amara Okafor", Email = "amara.okafor@chubb.example", Phone = "+44 20 7946 0101" },
-            new Adjuster { FullName = "Daniel Reyes", Email = "daniel.reyes@chubb.example", Phone = "+1 212 555 0142" },
-            new Adjuster { FullName = "Mei Lin Chen", Email = "mei.chen@chubb.example", Phone = "+65 6123 4567" },
-            new Adjuster { FullName = "Jonas Weber", Email = "jonas.weber@chubb.example", Phone = "+49 30 901820" },
+            new Adjuster { FullName = "Aarav Sharma", Email = "aarav.sharma@chubb.example", Phone = "+91 98200 12345" },
+            new Adjuster { FullName = "Priya Nair", Email = "priya.nair@chubb.example", Phone = "+91 98450 54321" },
+            new Adjuster { FullName = "Rohan Mehta", Email = "rohan.mehta@chubb.example", Phone = "+91 90040 98765" },
+            new Adjuster { FullName = "Kavya Reddy", Email = "kavya.reddy@chubb.example", Phone = "+91 98860 11223" },
         };
         db.Adjusters.AddRange(adjusters);
         await db.SaveChangesAsync(ct);
 
         var claimants = new[]
         {
-            new Claimant { FullName = "Oliver Bennett", Email = "oliver.bennett@example.com", Phone = "+44 7700 900123", Address = "14 Kings Road", City = "London", PostalCode = "SW3 4NB", Country = "United Kingdom" },
-            new Claimant { FullName = "Sofia Marchetti", Email = "sofia.marchetti@example.com", Phone = "+39 333 1234567", Address = "Via Roma 42", City = "Milan", PostalCode = "20121", Country = "Italy" },
-            new Claimant { FullName = "James Whitfield", Email = "j.whitfield@example.com", Phone = "+1 415 555 0199", Address = "88 Market Street", City = "San Francisco", PostalCode = "94105", Country = "United States" },
-            new Claimant { FullName = "Priya Nair", Email = "priya.nair@example.com", Phone = "+91 98450 12345", Address = "12 Marine Drive", City = "Mumbai", PostalCode = "400020", Country = "India" },
-            new Claimant { FullName = "Liam O'Connor", Email = "liam.oconnor@example.com", Phone = "+353 87 123 4567", Address = "5 Dame Street", City = "Dublin", PostalCode = "D02 X285", Country = "Ireland" },
-            new Claimant { FullName = "Hannah Schmidt", Email = "h.schmidt@example.com", Phone = "+49 151 23456789", Address = "Friedrichstrasse 100", City = "Berlin", PostalCode = "10117", Country = "Germany" },
-            new Claimant { FullName = "Noah Tremblay", Email = "noah.tremblay@example.com", Phone = "+1 514 555 0166", Address = "200 Rue Sainte-Catherine", City = "Montreal", PostalCode = "H2X 1Z4", Country = "Canada" },
-            new Claimant { FullName = "Aisha Rahman", Email = "aisha.rahman@example.com", Phone = "+65 9123 4567", Address = "8 Orchard Road", City = "Singapore", PostalCode = "238877", Country = "Singapore" },
+            new Claimant { FullName = "Rajesh Patel", Email = "rajesh.patel@example.com", Phone = "+91 98110 22334", Address = "12 Linking Road, Bandra West", City = "Mumbai", PostalCode = "400050", Country = "India" },
+            new Claimant { FullName = "Sunita Iyer", Email = "sunita.iyer@example.com", Phone = "+91 98840 55667", Address = "45 Anna Salai, T Nagar", City = "Chennai", PostalCode = "600017", Country = "India" },
+            new Claimant { FullName = "Vikram Singh", Email = "vikram.singh@example.com", Phone = "+91 98101 77889", Address = "8 Defence Colony", City = "New Delhi", PostalCode = "110024", Country = "India" },
+            new Claimant { FullName = "Ananya Bose", Email = "ananya.bose@example.com", Phone = "+91 98310 44556", Address = "23 Park Street", City = "Kolkata", PostalCode = "700016", Country = "India" },
+            new Claimant { FullName = "Arjun Nambiar", Email = "arjun.nambiar@example.com", Phone = "+91 98470 66778", Address = "5 MG Road", City = "Bengaluru", PostalCode = "560001", Country = "India" },
+            new Claimant { FullName = "Meera Krishnan", Email = "meera.krishnan@example.com", Phone = "+91 98850 88990", Address = "14 Banjara Hills Road No. 12", City = "Hyderabad", PostalCode = "500034", Country = "India" },
         };
         db.Claimants.AddRange(claimants);
         await db.SaveChangesAsync(ct);
 
         var policies = new List<Policy>();
         var rng = new Random(42);
-        for (var i = 1; i <= 12; i++)
+        for (var i = 1; i <= 8; i++)
         {
-            var marketIdx = i % Markets.Length;
             policies.Add(new Policy
             {
-                PolicyNumber = $"PY-{2025 + (i % 2)}-{1000 + i}",
+                PolicyNumber = $"PY-2025-{1000 + i}",
                 PolicyType = i % 3 == 0 ? ClaimType.Property : ClaimType.Motor,
-                Market = Markets[marketIdx],
-                CoverageLimit = 25000m + rng.Next(0, 200) * 1000m,
-                Premium = 400m + rng.Next(0, 120) * 10m,
-                StartDate = new DateTime(2025, 1, 15).AddDays(i * 7),
-                EndDate = new DateTime(2026, 1, 15).AddDays(i * 7)
+                Market = Markets[i % Markets.Length],
+                CoverageLimit = 500000m + rng.Next(0, 20) * 100000m,
+                Premium = 12000m + rng.Next(0, 10) * 1000m,
+                StartDate = new DateTime(2025, 4, 1).AddDays(i * 15),
+                EndDate = new DateTime(2026, 4, 1).AddDays(i * 15)
             });
         }
         db.Policies.AddRange(policies);
         await db.SaveChangesAsync(ct);
 
-        // daysAgo, claimed amount, reserve, approved amount (all in claim currency)
+        // daysAgo, claimed, reserve, approved (INR)
         var claimSpecs = new (string Desc, ClaimType Type, ClaimStatus Status, ClaimPriority Priority,
             int DaysAgo, decimal Claimed, decimal Reserve, decimal Approved)[]
         {
-            ("Rear-ended at roundabout on A40", ClaimType.Motor, ClaimStatus.Reported, ClaimPriority.High, 8, 4200m, 3800m, 0m),
-            ("Kitchen fire damage — smoke and water", ClaimType.Property, ClaimStatus.Investigation, ClaimPriority.Urgent, 21, 48000m, 35000m, 0m),
-            ("Wind damage to roof tiles", ClaimType.Property, ClaimStatus.UnderReview, ClaimPriority.Medium, 5, 12500m, 9000m, 0m),
-            ("Hit parked vehicle while reversing", ClaimType.Motor, ClaimStatus.EstimatePending, ClaimPriority.Medium, 12, 6800m, 5200m, 0m),
-            ("Burst pipe — upstairs bathroom", ClaimType.Property, ClaimStatus.Approved, ClaimPriority.High, 30, 27500m, 24000m, 22000m),
-            ("Side impact collision on highway", ClaimType.Motor, ClaimStatus.PaymentIssued, ClaimPriority.High, 45, 18500m, 16000m, 16000m),
-            ("Storm damage to garage door", ClaimType.Property, ClaimStatus.Closed, ClaimPriority.Low, 60, 2400m, 2400m, 2300m),
-            ("Total loss — front collision", ClaimType.Motor, ClaimStatus.Closed, ClaimPriority.Medium, 75, 18500m, 18000m, 18000m),
-            ("Windshield crack from debris", ClaimType.Motor, ClaimStatus.Reported, ClaimPriority.Low, 2, 450m, 400m, 0m),
-            ("Flood damage to ground floor", ClaimType.Property, ClaimStatus.Investigation, ClaimPriority.Urgent, 18, 62000m, 48000m, 0m),
-            ("Scratch damage in car park", ClaimType.Motor, ClaimStatus.Rejected, ClaimPriority.Low, 40, 900m, 0m, 0m),
-            ("Theft of bicycle from shed", ClaimType.Property, ClaimStatus.Withdrawn, ClaimPriority.Medium, 15, 800m, 0m, 0m),
-            ("Multi-vehicle pileup on motorway", ClaimType.Motor, ClaimStatus.UnderReview, ClaimPriority.Urgent, 3, 34000m, 28000m, 0m),
-            ("Hail damage to vehicles and roof", ClaimType.Property, ClaimStatus.EstimatePending, ClaimPriority.Medium, 10, 15800m, 14000m, 0m),
-            ("Rear bumper damage, third party admitted", ClaimType.Motor, ClaimStatus.Approved, ClaimPriority.Medium, 25, 3200m, 3000m, 2900m),
-            ("Electrical fire — consumer unit", ClaimType.Property, ClaimStatus.PaymentIssued, ClaimPriority.High, 50, 41500m, 39000m, 39000m),
-            ("Minor dent, no injuries", ClaimType.Motor, ClaimStatus.Reported, ClaimPriority.Low, 1, 1200m, 900m, 0m),
-            ("Water ingress through window seals", ClaimType.Property, ClaimStatus.UnderReview, ClaimPriority.Medium, 7, 5400m, 4200m, 0m),
+            ("Rear-ended at roundabout on Western Express Highway", ClaimType.Motor, ClaimStatus.Reported, ClaimPriority.High, 3, 85000m, 72000m, 0m),
+            ("Kitchen fire — smoke and water damage", ClaimType.Property, ClaimStatus.Investigation, ClaimPriority.Urgent, 16, 425000m, 310000m, 0m),
+            ("Water seepage through bedroom ceiling", ClaimType.Property, ClaimStatus.UnderReview, ClaimPriority.Medium, 6, 68000m, 52000m, 0m),
+            ("Hit parked car while reversing", ClaimType.Motor, ClaimStatus.EstimatePending, ClaimPriority.Medium, 11, 54000m, 41000m, 0m),
+            ("Burst pipeline — first floor bathroom", ClaimType.Property, ClaimStatus.Approved, ClaimPriority.High, 24, 195000m, 168000m, 155000m),
+            ("Side collision on airport expressway", ClaimType.Motor, ClaimStatus.PaymentIssued, ClaimPriority.High, 38, 142000m, 128000m, 128000m),
+            ("Hail damage to parked vehicles", ClaimType.Property, ClaimStatus.Closed, ClaimPriority.Low, 55, 38000m, 36000m, 35000m),
+            ("Scratch damage in mall parking lot", ClaimType.Motor, ClaimStatus.Rejected, ClaimPriority.Low, 32, 15000m, 0m, 0m),
+            ("Windshield crack from debris on NH-48", ClaimType.Motor, ClaimStatus.Reported, ClaimPriority.Low, 1, 8000m, 6500m, 0m),
+            ("Theft of laptop and documents from car", ClaimType.Property, ClaimStatus.Withdrawn, ClaimPriority.Medium, 14, 95000m, 0m, 0m),
         };
 
         var now = DateTime.UtcNow;
@@ -92,7 +78,7 @@ public static class DbSeeder
             var spec = claimSpecs[i];
             var marketIdx = i % Markets.Length;
             var reported = now.AddDays(-spec.DaysAgo).AddHours(-rng.Next(0, 10));
-            var loss = reported.AddDays(-rng.Next(1, 20));
+            var loss = reported.AddDays(-rng.Next(1, 15));
             var isTerminal = !ClaimStatusMachine.IsOpen(spec.Status);
             var isDead = spec.Status is ClaimStatus.Rejected or ClaimStatus.Withdrawn;
 
@@ -108,7 +94,7 @@ public static class DbSeeder
                 ClaimAmount = spec.Claimed,
                 ReserveAmount = isDead ? null : spec.Reserve,
                 ApprovedAmount = spec.Approved > 0 ? spec.Approved : null,
-                Currency = Currencies[marketIdx],
+                Currency = "INR",
                 Market = Markets[marketIdx],
                 Claimant = claimants[i % claimants.Length],
                 Policy = policies[(i * 2) % policies.Count],
@@ -153,12 +139,12 @@ public static class DbSeeder
 
         var messages = new[]
         {
-            (claims[0], MessageDirection.Outbound, "Please book an inspection for the vehicle on site.", "QuickFix Auto Body"),
-            (claims[0], MessageDirection.Inbound, "Inspection booked for Thursday 09:30. Engineer will attend.", "QuickFix Auto Body"),
-            (claims[1], MessageDirection.Outbound, "Emergency make-safe completed. Awaiting full scope of works estimate.", "Sentinel Property Repairs"),
+            (claims[0], MessageDirection.Outbound, "Please book an inspection for the vehicle at the workshop.", "QuickFix Auto Body"),
+            (claims[0], MessageDirection.Inbound, "Inspection booked for Thursday 10:00 AM. Engineer will attend.", "QuickFix Auto Body"),
+            (claims[1], MessageDirection.Outbound, "Emergency make-safe completed. Awaiting scope of works estimate.", "Sentinel Property Repairs"),
             (claims[1], MessageDirection.Inbound, "Scoping survey done — estimate to follow within 5 working days.", "Sentinel Property Repairs"),
-            (claims[4], MessageDirection.Outbound, "Approval letter issued. Please proceed to schedule remedial works.", "Harbour Build Ltd"),
-            (claims[13], MessageDirection.Inbound, "Drone survey complete. Photos uploaded to claim file.", "MetroGlass Solutions"),
+            (claims[4], MessageDirection.Outbound, "Approval letter issued. Please proceed with remedial works.", "Harbour Build Ltd"),
+            (claims[5], MessageDirection.Inbound, "Final invoice shared. Payment will be processed this week.", "QuickFix Auto Body"),
         };
         foreach (var (claim, dir, body, company) in messages)
         {
@@ -182,14 +168,14 @@ public static class DbSeeder
         var samples = new[]
         {
             ("FNOL-report.txt", "First Notice of Loss — policyholder report. Loss occurred as described; photos attached separately."),
-            ("police-reference.txt", "Police crime reference number: 24UF112233. Incident logged and reference confirmed."),
+            ("police-reference.txt", "Police complaint reference: M.West/2026/1122. Incident logged and reference confirmed."),
             ("repair-estimate.txt", "Independent repair estimate prepared by partner garage. Labour and parts itemised."),
-            ("photos-manifest.txt", "Photo manifest: 12 images uploaded covering damage front, rear, and interior."),
+            ("photos-manifest.txt", "Photo manifest: 9 images uploaded covering damage front, rear, and interior."),
         };
 
         var uploadRoot = Path.Combine(env.ContentRootPath, "uploads");
         var idx = 0;
-        foreach (var claim in claims.Where((_, i) => i % 3 == 0).Take(6))
+        foreach (var claim in claims.Where((_, i) => i % 2 == 0).Take(5))
         {
             var (fileName, content) = samples[idx % samples.Length];
             idx++;

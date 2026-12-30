@@ -29,12 +29,12 @@ public enum ClaimPriority
 
 public enum Market
 {
-    UnitedKingdom,
-    UnitedStates,
-    Canada,
-    Australia,
-    Germany,
-    Singapore
+    Mumbai,
+    Delhi,
+    Bengaluru,
+    Chennai,
+    Kolkata,
+    Hyderabad
 }
 
 public enum ClaimEventType

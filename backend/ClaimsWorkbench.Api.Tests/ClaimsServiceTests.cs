@@ -36,10 +36,10 @@ public class ClaimsServiceTests : IDisposable
         5000m,
         4000m,
         "GBP",
-        Market.UnitedKingdom,
+        Market.Mumbai,
         adjusterId,
         new NewClaimantRequest("Jane Doe", "jane@test.com", null, null, null, null, "UK"),
-        new NewPolicyRequest("PY-TEST-1", ClaimType.Motor, Market.UnitedKingdom,
+        new NewPolicyRequest("PY-TEST-1", ClaimType.Motor, Market.Mumbai,
             50000m, 600m, DateTime.UtcNow.AddYears(-1), DateTime.UtcNow.AddYears(1)));
 
     [Fact]
@@ -108,7 +108,7 @@ public class ClaimsServiceTests : IDisposable
 
         var open = await _service.GetClaimsAsync(null, null, null, null, null, 1, 50);
         var underReview = await _service.GetClaimsAsync(ClaimStatus.UnderReview, null, null, null, null, 1, 50);
-        var wrongMarket = await _service.GetClaimsAsync(null, Market.UnitedStates, null, null, null, 1, 50);
+        var wrongMarket = await _service.GetClaimsAsync(null, Market.Delhi, null, null, null, 1, 50);
 
         Assert.Equal(2, open.TotalCount);
         Assert.Single(underReview.Items);

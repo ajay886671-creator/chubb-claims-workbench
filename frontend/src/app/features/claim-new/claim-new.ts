@@ -25,12 +25,12 @@ export class ClaimNewComponent implements OnInit {
   readonly error = signal<string | null>(null);
 
   readonly marketCurrency: Record<Market, string> = {
-    UnitedKingdom: 'GBP',
-    UnitedStates: 'USD',
-    Canada: 'CAD',
-    Australia: 'AUD',
-    Germany: 'EUR',
-    Singapore: 'SGD',
+    Mumbai: 'INR',
+    Delhi: 'INR',
+    Bengaluru: 'INR',
+    Chennai: 'INR',
+    Kolkata: 'INR',
+    Hyderabad: 'INR',
   };
 
   model = {
@@ -40,7 +40,7 @@ export class ClaimNewComponent implements OnInit {
     lossDate: '',
     claimAmount: null as number | null,
     reserveAmount: null as number | null,
-    market: 'UnitedKingdom' as Market,
+    market: 'Mumbai' as Market,
     assignedAdjusterId: null as number | null,
     // claimant
     claimantName: '',
@@ -49,7 +49,7 @@ export class ClaimNewComponent implements OnInit {
     claimantAddress: '',
     claimantCity: '',
     claimantPostalCode: '',
-    claimantCountry: 'United Kingdom',
+    claimantCountry: 'India',
     // policy
     policyNumber: '',
     coverageLimit: null as number | null,
@@ -68,7 +68,7 @@ export class ClaimNewComponent implements OnInit {
   }
 
   currency(): string {
-    return this.marketCurrency[this.model.market] ?? 'GBP';
+    return this.marketCurrency[this.model.market] ?? 'INR';
   }
 
   submit(): void {

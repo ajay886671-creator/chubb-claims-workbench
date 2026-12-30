@@ -36,12 +36,12 @@ export class ClaimsComponent implements OnInit {
   readonly pageSize = 10;
 
   readonly marketLabels: Record<Market, string> = {
-    UnitedKingdom: 'UK',
-    UnitedStates: 'US',
-    Canada: 'CA',
-    Australia: 'AU',
-    Germany: 'DE',
-    Singapore: 'SG',
+    Mumbai: 'Mumbai',
+    Delhi: 'Delhi',
+    Bengaluru: 'Bengaluru',
+    Chennai: 'Chennai',
+    Kolkata: 'Kolkata',
+    Hyderabad: 'Hyderabad',
   };
 
   ngOnInit(): void {

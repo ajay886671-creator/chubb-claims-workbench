@@ -11,12 +11,12 @@ export type ClaimStatus =
   | 'Withdrawn';
 export type ClaimPriority = 'Low' | 'Medium' | 'High' | 'Urgent';
 export type Market =
-  | 'UnitedKingdom'
-  | 'UnitedStates'
-  | 'Canada'
-  | 'Australia'
-  | 'Germany'
-  | 'Singapore';
+  | 'Mumbai'
+  | 'Delhi'
+  | 'Bengaluru'
+  | 'Chennai'
+  | 'Kolkata'
+  | 'Hyderabad';
 export type ClaimEventType = 'Created' | 'StatusChange' | 'Note' | 'AssignmentChange';
 export type MessageDirection = 'Inbound' | 'Outbound';
 
