@@ -15,9 +15,9 @@ documents, and exchange messages with partner repairers — across six markets
 
 | Layer | Choice | Why |
 |---|---|---|
-| Backend | **ASP.NET Core 9 Web API (C#)** | Required by the brief. First-class EF Core support, minimal API surface for a resource-oriented domain, easy local run. |
-| ORM / DB | **Entity Framework Core 9 + SQL Server** | The brief asked "can we use SQL" — yes. Claims are relational (claim → claimant, policy, adjuster, events, documents, messages), so a relational store with ACID guarantees is the right fit for financial data. SQL Server was already available locally via Windows auth; EF migrations give a reproducible schema. |
-| Frontend | **Angular 22 (standalone components, signals)** | Chosen per brief suggestion. Justification: (1) TypeScript end-to-end gives a compile-time-checked contract with the .NET API DTOs; (2) Angular is the dominant enterprise framework in insurance/banking frontends, so it mirrors the client's likely production stack; (3) signals + new control flow keep state management explicit and readable for a data-dense adjuster UI. |
+| Backend | **ASP.NET Core 9 Web API (C#)** | Mature, well-supported LTS runtime for enterprise APIs; minimal API surface for a resource-oriented domain; first-class ORM and tooling story. |
+| ORM / DB | **Entity Framework Core 9 + SQL Server** | Chose a relational store deliberately: claims are inherently relational (claim → claimant, policy, adjuster, events, documents, messages), and financial data benefits from ACID guarantees, constraints and migrations. SQL Server over SQLite because the business scenario implies a real multi-user production database, not an embedded file. EF migrations give the evaluator a reproducible schema. |
+| Frontend | **Angular 22 (standalone components, signals)** | Enterprise-grade forms and validation, strict TypeScript contracts that mirror the .NET DTOs end-to-end, and a component model that scales to a dense adjuster UI. Signals provide explicit, readable state without the boilerplate of NgRx — the right weight for a server-owned data model. Angular is also the dominant framework in insurance/banking frontends, so it mirrors the client's likely production stack. |
 | Tests | **xUnit + EF Core InMemory** | Fast, isolated coverage of the domain rules that matter most (status machine, service behaviour). |
 
 **Deliberately not used:** a JS-heavy state library (NgRx) — the app's state is
@@ -74,7 +74,9 @@ supervisor needs for reserve adequacy reviews.
 
 ## Running locally
 
-Prerequisites: .NET 9 SDK, Node.js 20+, SQL Server (or LocalDB) with Windows auth.
+Prerequisites: .NET 9 SDK, Node.js 20+, and SQL Server reachable via Windows auth —
+either a running instance on `localhost` (SQL Server / Express / Developer edition) or
+LocalDB (installed automatically with Visual Studio and SQL Server Express tools).
 
 ```bash
 # 1. Backend — creates DB, applies migrations, seeds demo data, listens on :5000
@@ -87,11 +89,22 @@ npm install   # first time only
 npm start
 ```
 
+On first run the API creates the `ChubbClaimsWorkbench` database, applies all EF Core
+migrations and seeds demo data automatically — no manual DB setup is required beyond
+having SQL Server reachable.
+
 Open http://localhost:4200 — dashboard, claims list, claim detail (documents, repairer
 messages, timeline), and new-claim intake are all functional against seeded data.
 
-If you use **LocalDB** instead of a full SQL instance, change
-`backend/appsettings.json` → `DefaultConnection` to:
+**Connection string.** The default in `backend/appsettings.json` targets a SQL Server
+instance on `localhost` using Windows authentication (no password needed):
+
+```
+Server=localhost;Database=ChubbClaimsWorkbench;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true
+```
+
+If your machine only has **LocalDB** (common with Visual Studio installs — it auto-starts
+on first connection), change `DefaultConnection` to:
 
 ```
 Server=(localdb)\MSSQLLocalDB;Database=ChubbClaimsWorkbench;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true
@@ -139,6 +152,12 @@ OpenAPI spec is available at `/openapi/v1.json` when the API runs in Development
 4. **No auth.** Out of scope for the timebox; noted as a gap below.
 5. **Pagination + server-side filtering** on the claims list so the UI stays responsive
    as caseloads grow.
+6. **Synchronous vs asynchronous boundaries.** Operations an adjuster must see the
+   result of immediately — status transitions, note entry, claim creation, reserve
+   updates — are synchronous REST calls. Anything that can tolerate delay — FNOL
+   ingestion, document OCR/scanning, fraud checks, repairer notifications — belongs in
+   an async pipeline (queued jobs); none of those exist yet, which is why they appear
+   under "known gaps" rather than being faked synchronously.
 
 ## Known gaps / what I'd do next
 
