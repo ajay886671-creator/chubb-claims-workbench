@@ -16,3 +16,11 @@ frontend/.angular/
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# Local reference notes — not part of the submission
+TECH-SUMMARY.md
+APP-GUIDE.md
+
+# User-uploaded source assets (favicon lives in public/)
+frontend/Chubb-Logo.png
+frontend/Chubb.webp
