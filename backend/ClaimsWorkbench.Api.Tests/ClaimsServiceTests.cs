@@ -108,7 +108,7 @@ public class ClaimsServiceTests : IDisposable
 
         var open = await _service.GetClaimsAsync(null, null, null, null, null, 1, 50);
         var underReview = await _service.GetClaimsAsync(ClaimStatus.UnderReview, null, null, null, null, 1, 50);
-        var wrongMarket = await _service.GetClaimsAsync(null, Market.Delhi, null, null, null, 1, 50);
+        var wrongMarket = await _service.GetClaimsAsync(null, Market.NewYork, null, null, null, 1, 50);
 
         Assert.Equal(2, open.TotalCount);
         Assert.Single(underReview.Items);

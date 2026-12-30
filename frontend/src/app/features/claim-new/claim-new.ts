@@ -26,11 +26,11 @@ export class ClaimNewComponent implements OnInit {
 
   readonly marketCurrency: Record<Market, string> = {
     Mumbai: 'INR',
-    Delhi: 'INR',
-    Bengaluru: 'INR',
-    Chennai: 'INR',
-    Kolkata: 'INR',
-    Hyderabad: 'INR',
+    Pune: 'INR',
+    London: 'GBP',
+    NewYork: 'USD',
+    Dubai: 'AED',
+    Singapore: 'SGD',
   };
 
   model = {

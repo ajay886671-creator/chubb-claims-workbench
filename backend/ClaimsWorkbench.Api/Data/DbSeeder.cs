@@ -8,7 +8,17 @@ namespace ClaimsWorkbench.Api.Data;
 public static class DbSeeder
 {
     private static readonly Market[] Markets =
-        [Market.Mumbai, Market.Delhi, Market.Bengaluru, Market.Chennai, Market.Kolkata, Market.Hyderabad];
+        [Market.Mumbai, Market.Pune, Market.London, Market.NewYork, Market.Dubai, Market.Singapore];
+
+    private static readonly Dictionary<Market, string> MarketCurrency = new()
+    {
+        [Market.Mumbai] = "INR",
+        [Market.Pune] = "INR",
+        [Market.London] = "GBP",
+        [Market.NewYork] = "USD",
+        [Market.Dubai] = "AED",
+        [Market.Singapore] = "SGD",
+    };
 
     public static async Task SeedAsync(ClaimsDbContext db, IWebHostEnvironment env, CancellationToken ct = default)
     {
@@ -59,7 +69,7 @@ public static class DbSeeder
         var claimSpecs = new (string Desc, ClaimType Type, ClaimStatus Status, ClaimPriority Priority,
             int DaysAgo, decimal Claimed, decimal Reserve, decimal Approved)[]
         {
-            ("Rear-ended at roundabout on Western Express Highway", ClaimType.Motor, ClaimStatus.Reported, ClaimPriority.High, 3, 85000m, 72000m, 0m),
+            ("Rear-ended at roundabout on the motorway", ClaimType.Motor, ClaimStatus.Reported, ClaimPriority.High, 3, 85000m, 72000m, 0m),
             ("Kitchen fire — smoke and water damage", ClaimType.Property, ClaimStatus.Investigation, ClaimPriority.Urgent, 16, 425000m, 310000m, 0m),
             ("Water seepage through bedroom ceiling", ClaimType.Property, ClaimStatus.UnderReview, ClaimPriority.Medium, 6, 68000m, 52000m, 0m),
             ("Hit parked car while reversing", ClaimType.Motor, ClaimStatus.EstimatePending, ClaimPriority.Medium, 11, 54000m, 41000m, 0m),
@@ -67,7 +77,7 @@ public static class DbSeeder
             ("Side collision on airport expressway", ClaimType.Motor, ClaimStatus.PaymentIssued, ClaimPriority.High, 38, 142000m, 128000m, 128000m),
             ("Hail damage to parked vehicles", ClaimType.Property, ClaimStatus.Closed, ClaimPriority.Low, 55, 38000m, 36000m, 35000m),
             ("Scratch damage in mall parking lot", ClaimType.Motor, ClaimStatus.Rejected, ClaimPriority.Low, 32, 15000m, 0m, 0m),
-            ("Windshield crack from debris on NH-48", ClaimType.Motor, ClaimStatus.Reported, ClaimPriority.Low, 1, 8000m, 6500m, 0m),
+            ("Windshield crack from debris on the highway", ClaimType.Motor, ClaimStatus.Reported, ClaimPriority.Low, 1, 8000m, 6500m, 0m),
             ("Theft of laptop and documents from car", ClaimType.Property, ClaimStatus.Withdrawn, ClaimPriority.Medium, 14, 95000m, 0m, 0m),
         };
 
@@ -94,7 +104,7 @@ public static class DbSeeder
                 ClaimAmount = spec.Claimed,
                 ReserveAmount = isDead ? null : spec.Reserve,
                 ApprovedAmount = spec.Approved > 0 ? spec.Approved : null,
-                Currency = "INR",
+                Currency = MarketCurrency[Markets[marketIdx]],
                 Market = Markets[marketIdx],
                 Claimant = claimants[i % claimants.Length],
                 Policy = policies[(i * 2) % policies.Count],

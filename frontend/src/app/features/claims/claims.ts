@@ -37,11 +37,11 @@ export class ClaimsComponent implements OnInit {
 
   readonly marketLabels: Record<Market, string> = {
     Mumbai: 'Mumbai',
-    Delhi: 'Delhi',
-    Bengaluru: 'Bengaluru',
-    Chennai: 'Chennai',
-    Kolkata: 'Kolkata',
-    Hyderabad: 'Hyderabad',
+    Pune: 'Pune',
+    London: 'London',
+    NewYork: 'New York',
+    Dubai: 'Dubai',
+    Singapore: 'Singapore',
   };
 
   ngOnInit(): void {

@@ -6,9 +6,9 @@ fictitious insurer, "ProtectYou Insurance".
 
 Adjusters use the workbench to manage their caseload: triage incoming claims, review
 claimant and policy details, move claims through a governed status lifecycle, upload
-documents, and exchange messages with partner repairers — across six Indian city
-markets (Mumbai, Delhi, Bengaluru, Chennai, Kolkata, Hyderabad) for both motor and
-property claims.
+documents, and exchange messages with partner repairers — across six markets
+(Mumbai, Pune, London, New York, Dubai, Singapore) for both motor and property claims.
+Amounts are stored in each market's local currency (INR/GBP/USD/AED/SGD).
 
 ---
 

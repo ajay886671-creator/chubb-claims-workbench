@@ -50,11 +50,11 @@ export class ClaimDetailComponent implements OnInit {
 
   readonly marketLabels: Record<string, string> = {
     Mumbai: 'Mumbai',
-    Delhi: 'Delhi',
-    Bengaluru: 'Bengaluru',
-    Chennai: 'Chennai',
-    Kolkata: 'Kolkata',
-    Hyderabad: 'Hyderabad',
+    Pune: 'Pune',
+    London: 'London',
+    NewYork: 'New York',
+    Dubai: 'Dubai',
+    Singapore: 'Singapore',
   };
 
   readonly lookups = signal<Lookups | null>(null);

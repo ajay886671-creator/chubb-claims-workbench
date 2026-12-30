@@ -30,11 +30,11 @@ public enum ClaimPriority
 public enum Market
 {
     Mumbai,
-    Delhi,
-    Bengaluru,
-    Chennai,
-    Kolkata,
-    Hyderabad
+    Pune,
+    London,
+    NewYork,
+    Dubai,
+    Singapore
 }
 
 public enum ClaimEventType

@@ -12,11 +12,11 @@ export type ClaimStatus =
 export type ClaimPriority = 'Low' | 'Medium' | 'High' | 'Urgent';
 export type Market =
   | 'Mumbai'
-  | 'Delhi'
-  | 'Bengaluru'
-  | 'Chennai'
-  | 'Kolkata'
-  | 'Hyderabad';
+  | 'Pune'
+  | 'London'
+  | 'NewYork'
+  | 'Dubai'
+  | 'Singapore';
 export type ClaimEventType = 'Created' | 'StatusChange' | 'Note' | 'AssignmentChange';
 export type MessageDirection = 'Inbound' | 'Outbound';
 
