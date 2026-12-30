@@ -29,10 +29,12 @@ AutoMapper — explicit DTO mapping keeps the API contract visible in one place.
 ## Architecture
 
 ```
-frontend/   Angular SPA (ng serve :4200, proxies /api → :5000)
-backend/    ASP.NET Core Web API
-            Controllers → ClaimsService → ClaimsDbContext → SQL Server
-tests/      xUnit tests for the status machine and claims service
+frontend/                          Angular SPA (ng serve :4200, proxies /api → :5000)
+backend/
+  ChubbClaimsWorkbench.sln         Solution: src + tests folders
+  ClaimsWorkbench.Api/             ASP.NET Core Web API
+    Controllers → ClaimsService → ClaimsDbContext → SQL Server
+  ClaimsWorkbench.Api.Tests/       xUnit tests for the status machine and claims service
 ```
 
 ### Domain model
@@ -41,7 +43,8 @@ tests/      xUnit tests for the status machine and claims service
   amounts (claimed / reserve / approved), currency, market, loss & report dates.
 - **Claimant**, **Policy**, **Adjuster** — referenced entities.
 - **ClaimEvent** — append-only timeline (creation, status changes, notes, reassignments).
-- **ClaimDocument** — metadata in SQL; file bytes on disk under `backend/uploads/`.
+- **ClaimDocument** — metadata in SQL; file bytes on disk under
+  `backend/ClaimsWorkbench.Api/uploads/` (created at runtime, git-ignored).
 - **RepairerMessage** — threaded communication with partner repairers
   (inbound/outbound).
 
@@ -80,13 +83,17 @@ LocalDB (installed automatically with Visual Studio and SQL Server Express tools
 
 ```bash
 # 1. Backend — creates DB, applies migrations, seeds demo data, listens on :5000
-cd backend
+cd backend/ClaimsWorkbench.Api
 dotnet run
 
 # 2. Frontend — serves on :4200 and proxies /api to the backend
-cd ../frontend
+cd ../../frontend
 npm install   # first time only
 npm start
+
+# Tests — from backend/ (runs the solution: API + test project)
+cd ../backend
+dotnet test ChubbClaimsWorkbench.sln
 ```
 
 On first run the API creates the `ChubbClaimsWorkbench` database, applies all EF Core
@@ -96,7 +103,7 @@ having SQL Server reachable.
 Open http://localhost:4200 — dashboard, claims list, claim detail (documents, repairer
 messages, timeline), and new-claim intake are all functional against seeded data.
 
-**Connection string.** The default in `backend/appsettings.json` targets a SQL Server
+**Connection string.** The default in `backend/ClaimsWorkbench.Api/appsettings.json` targets a SQL Server
 instance on `localhost` using Windows authentication (no password needed):
 
 ```
@@ -113,7 +120,8 @@ Server=(localdb)\MSSQLLocalDB;Database=ChubbClaimsWorkbench;Trusted_Connection=T
 ### Tests
 
 ```bash
-dotnet test        # from repo root — 21 tests covering the status machine and service layer
+cd backend
+dotnet test ChubbClaimsWorkbench.sln   # 21 tests covering the status machine and service layer
 ```
 
 ---

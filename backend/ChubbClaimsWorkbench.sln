@@ -3,11 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "backend", "backend", "{1AE8ACA6-933B-BF2A-3671-3E2EAC007D16}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{3A1F9C22-7B44-4E0A-9D21-5C6E8F0A1B23}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClaimsWorkbench.Api", "backend\ClaimsWorkbench.Api.csproj", "{EC2263E8-8E67-4F99-8451-DD38AF805772}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{8D4B2E17-5F93-4C68-B7A0-2E9F1D6C4A85}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClaimsWorkbench.Api.Tests", "tests\ClaimsWorkbench.Api.Tests\ClaimsWorkbench.Api.Tests.csproj", "{C8C8D06B-6547-4E9E-96A5-A561D8E561F5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClaimsWorkbench.Api", "ClaimsWorkbench.Api\ClaimsWorkbench.Api.csproj", "{EC2263E8-8E67-4F99-8451-DD38AF805772}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClaimsWorkbench.Api.Tests", "ClaimsWorkbench.Api.Tests\ClaimsWorkbench.Api.Tests.csproj", "{C8C8D06B-6547-4E9E-96A5-A561D8E561F5}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -48,7 +50,7 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{EC2263E8-8E67-4F99-8451-DD38AF805772} = {1AE8ACA6-933B-BF2A-3671-3E2EAC007D16}
-		{C8C8D06B-6547-4E9E-96A5-A561D8E561F5} = {1AE8ACA6-933B-BF2A-3671-3E2EAC007D16}
+		{EC2263E8-8E67-4F99-8451-DD38AF805772} = {3A1F9C22-7B44-4E0A-9D21-5C6E8F0A1B23}
+		{C8C8D06B-6547-4E9E-96A5-A561D8E561F5} = {8D4B2E17-5F93-4C68-B7A0-2E9F1D6C4A85}
 	EndGlobalSection
 EndGlobal

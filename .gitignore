@@ -6,7 +6,7 @@ obj/
 .vs/
 
 # Uploaded claim documents (runtime storage)
-backend/uploads/
+uploads/
 
 # Node / Angular
 node_modules/

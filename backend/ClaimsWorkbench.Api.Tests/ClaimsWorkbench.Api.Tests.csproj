@@ -20,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\backend\ClaimsWorkbench.Api.csproj" />
+    <ProjectReference Include="..\ClaimsWorkbench.Api\ClaimsWorkbench.Api.csproj" />
   </ItemGroup>
 
 </Project>
