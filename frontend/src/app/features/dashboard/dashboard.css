@@ -1,0 +1,66 @@
+.primary-link {
+  background: var(--orange);
+  color: #fff;
+  text-decoration: none;
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.primary-link:hover {
+  background: #f08a3c;
+}
+
+.kpi.highlight {
+  border-color: #f5c9a8;
+  background: #fffaf5;
+}
+
+.kpi.highlight .value {
+  color: var(--orange);
+}
+
+.charts {
+  grid-template-columns: 3fr 2fr;
+}
+
+@media (max-width: 960px) {
+  .charts { grid-template-columns: 1fr; }
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 36px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.bar-label {
+  color: var(--muted);
+}
+
+.bar-track {
+  height: 10px;
+  background: #eef2f7;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--navy);
+  border-radius: 5px;
+}
+
+.bar-count {
+  text-align: right;
+  font-weight: 600;
+}

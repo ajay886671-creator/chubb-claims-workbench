@@ -1,0 +1,116 @@
+<a routerLink="/claims" class="back">← Back to claims</a>
+
+<div class="page-header">
+  <div>
+    <h1>New Claim Intake</h1>
+    <p>Register a motor or property claim and assign it to an adjuster</p>
+  </div>
+</div>
+
+@if (error(); as err) {
+  <div class="error-banner">{{ err }}</div>
+}
+
+<form (ngSubmit)="submit()">
+  <fieldset class="fieldset">
+    <legend>Claim details</legend>
+    <div class="form-grid">
+      <label>Claim type
+        <select [(ngModel)]="model.claimType" name="claimType">
+          @for (t of lookups()?.claimTypes ?? []; track t) {
+            <option [value]="t">{{ t }}</option>
+          }
+        </select>
+      </label>
+      <label>Priority
+        <select [(ngModel)]="model.priority" name="priority">
+          @for (p of lookups()?.priorities ?? []; track p) {
+            <option [value]="p">{{ p }}</option>
+          }
+        </select>
+      </label>
+      <label class="full">Description
+        <textarea [(ngModel)]="model.description" name="description" rows="3"
+          placeholder="What happened? Include location and circumstances…"></textarea>
+      </label>
+      <label>Loss date
+        <input type="date" [(ngModel)]="model.lossDate" name="lossDate" required />
+      </label>
+      <label>Amount claimed ({{ currency() }})
+        <input type="number" min="0" [(ngModel)]="model.claimAmount" name="claimAmount" required />
+      </label>
+      <label>Initial reserve ({{ currency() }})
+        <input type="number" min="0" [(ngModel)]="model.reserveAmount" name="reserveAmount" />
+      </label>
+      <label>Market
+        <select [(ngModel)]="model.market" name="market">
+          @for (m of lookups()?.markets ?? []; track m) {
+            <option [value]="m">{{ m }}</option>
+          }
+        </select>
+      </label>
+      <label>Assigned adjuster
+        <select [(ngModel)]="model.assignedAdjusterId" name="adjusterId">
+          @for (a of lookups()?.adjusters ?? []; track a.id) {
+            <option [ngValue]="a.id">{{ a.fullName }}</option>
+          }
+        </select>
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset class="fieldset">
+    <legend>Claimant</legend>
+    <div class="form-grid">
+      <label>Full name
+        <input type="text" [(ngModel)]="model.claimantName" name="claimantName" required />
+      </label>
+      <label>Email
+        <input type="email" [(ngModel)]="model.claimantEmail" name="claimantEmail" required />
+      </label>
+      <label>Phone
+        <input type="text" [(ngModel)]="model.claimantPhone" name="claimantPhone" />
+      </label>
+      <label>Country
+        <input type="text" [(ngModel)]="model.claimantCountry" name="claimantCountry" required />
+      </label>
+      <label class="full">Address
+        <input type="text" [(ngModel)]="model.claimantAddress" name="claimantAddress" />
+      </label>
+      <label>City
+        <input type="text" [(ngModel)]="model.claimantCity" name="claimantCity" />
+      </label>
+      <label>Postal code
+        <input type="text" [(ngModel)]="model.claimantPostalCode" name="claimantPostalCode" />
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset class="fieldset">
+    <legend>Policy</legend>
+    <div class="form-grid">
+      <label>Policy number
+        <input type="text" [(ngModel)]="model.policyNumber" name="policyNumber" required />
+      </label>
+      <label>Coverage limit ({{ currency() }})
+        <input type="number" min="0" [(ngModel)]="model.coverageLimit" name="coverageLimit" required />
+      </label>
+      <label>Premium ({{ currency() }})
+        <input type="number" min="0" [(ngModel)]="model.premium" name="premium" />
+      </label>
+      <label>Policy start
+        <input type="date" [(ngModel)]="model.policyStart" name="policyStart" required />
+      </label>
+      <label>Policy end
+        <input type="date" [(ngModel)]="model.policyEnd" name="policyEnd" required />
+      </label>
+    </div>
+  </fieldset>
+
+  <div class="actions">
+    <button type="submit" class="primary" [disabled]="submitting()">
+      {{ submitting() ? 'Creating…' : 'Create claim' }}
+    </button>
+    <a routerLink="/claims" class="secondary-link">Cancel</a>
+  </div>
+</form>

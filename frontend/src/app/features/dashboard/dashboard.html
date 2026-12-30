@@ -1,0 +1,86 @@
+<div class="page-header">
+  <div>
+    <h1>Caseload Overview</h1>
+    <p>Chubb — adjuster workbench across six markets</p>
+  </div>
+  <a class="primary-link" routerLink="/claims">View all claims</a>
+</div>
+
+@if (error(); as err) {
+  <div class="error-banner">{{ err }}</div>
+}
+
+@if (data(); as d) {
+  <div class="grid kpis">
+    <div class="card kpi">
+      <div class="label">Open Claims</div>
+      <div class="value">{{ d.openClaims }}</div>
+      <div class="hint">{{ d.totalClaims }} total on book</div>
+    </div>
+    <div class="card kpi highlight">
+      <div class="label">Outstanding Liability</div>
+      <div class="value">{{ money(d.outstandingLiability) }}</div>
+      <div class="hint">Sum of open reserves</div>
+    </div>
+    <div class="card kpi">
+      <div class="label">Total Claimed</div>
+      <div class="value">{{ money(d.totalClaimedAmount) }}</div>
+      <div class="hint">Across open claims</div>
+    </div>
+    <div class="card kpi">
+      <div class="label">Approved Exposure</div>
+      <div class="value">{{ money(d.totalApprovedAmount) }}</div>
+      <div class="hint">Approved / paid to date</div>
+    </div>
+    <div class="card kpi">
+      <div class="label">High Priority Open</div>
+      <div class="value">{{ d.highPriorityOpen }}</div>
+      <div class="hint">High or urgent</div>
+    </div>
+    <div class="card kpi">
+      <div class="label">Avg Days Open</div>
+      <div class="value">{{ d.averageDaysOpen | number: '1.0-0' }}</div>
+      <div class="hint">Open claims only</div>
+    </div>
+  </div>
+
+  <div class="grid charts">
+    <div class="card">
+      <h2>Claims by Status</h2>
+      <div class="bars">
+        @for (s of d.claimsByStatus; track s.status) {
+          <div class="bar-row">
+            <span class="bar-label">{{ statusLabels[s.status] }}</span>
+            <div class="bar-track">
+              <div class="bar-fill" [style.width.%]="(s.count / maxStatusCount()) * 100"></div>
+            </div>
+            <span class="bar-count">{{ s.count }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Claims by Market</h2>
+      <table class="data">
+        <tbody>
+          @for (m of d.claimsByMarket; track m.market) {
+            <tr>
+              <td>{{ marketLabels[m.market] }}</td>
+              <td class="amount">{{ m.count }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <h2 class="mt">By Type</h2>
+      <table class="data">
+        <tbody>
+          <tr><td>Motor</td><td class="amount">{{ typeCount('Motor') }}</td></tr>
+          <tr><td>Property</td><td class="amount">{{ typeCount('Property') }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+} @else if (!error()) {
+  <div class="card empty-state">Loading dashboard…</div>
+}

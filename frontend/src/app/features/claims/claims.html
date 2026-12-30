@@ -1,0 +1,98 @@
+<div class="page-header">
+  <div>
+    <h1>Claims Caseload</h1>
+    <p>Manage, triage and progress claims across all markets</p>
+  </div>
+  <a class="new-claim" routerLink="/claims/new">+ New Claim</a>
+</div>
+
+<div class="filters card">
+  <input
+    type="text"
+    placeholder="Search claim no., claimant, policy, description…"
+    [(ngModel)]="search"
+    (keyup.enter)="applyFilters()"
+  />
+  <select [(ngModel)]="status" (change)="applyFilters()">
+    <option value="">All statuses</option>
+    @for (s of lookups()?.claimStatuses ?? []; track s) {
+      <option [value]="s">{{ s }}</option>
+    }
+  </select>
+  <select [(ngModel)]="market" (change)="applyFilters()">
+    <option value="">All markets</option>
+    @for (m of lookups()?.markets ?? []; track m) {
+      <option [value]="m">{{ marketLabels[m] }}</option>
+    }
+  </select>
+  <select [(ngModel)]="type" (change)="applyFilters()">
+    <option value="">Motor &amp; Property</option>
+    @for (t of lookups()?.claimTypes ?? []; track t) {
+      <option [value]="t">{{ t }}</option>
+    }
+  </select>
+  <select [(ngModel)]="adjusterId" (change)="applyFilters()">
+    <option [ngValue]="null">All adjusters</option>
+    @for (a of adjusters(); track a.id) {
+      <option [ngValue]="a.id">{{ a.fullName }}</option>
+    }
+  </select>
+  <button class="secondary" (click)="applyFilters()">Apply</button>
+  <button class="link" (click)="clearFilters()">Clear</button>
+</div>
+
+@if (error(); as err) {
+  <div class="error-banner">{{ err }}</div>
+}
+
+<div class="card">
+  @if (loading()) {
+    <div class="empty-state">Loading claims…</div>
+  } @else if (result(); as r) {
+    @if (r.items.length === 0) {
+      <div class="empty-state">No claims match the current filters.</div>
+    } @else {
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Claim</th>
+            <th>Claimant</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Market</th>
+            <th>Claimed</th>
+            <th>Reserve</th>
+            <th>Adjuster</th>
+            <th>Days</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of r.items; track c.id) {
+            <tr (click)="openClaim(c.id)">
+              <td>
+                <strong>{{ c.claimNumber }}</strong>
+                <div class="small muted">{{ c.policyNumber }}</div>
+              </td>
+              <td>{{ c.claimantName }}</td>
+              <td><span class="badge type">{{ c.claimType }}</span></td>
+              <td><span class="badge status-{{ c.status }}">{{ c.status }}</span></td>
+              <td><span class="badge priority-{{ c.priority }}">{{ c.priority }}</span></td>
+              <td>{{ marketLabels[c.market] }}</td>
+              <td class="amount">{{ money(c.claimAmount, c.currency) }}</td>
+              <td class="amount">{{ money(c.reserveAmount, c.currency) }}</td>
+              <td>{{ c.adjusterName }}</td>
+              <td>{{ c.daysOpen }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <div class="pagination">
+        <span>{{ r.totalCount }} claims — page {{ r.page }} of {{ totalPages() }}</span>
+        <button class="secondary" [disabled]="r.page <= 1" (click)="goToPage(r.page - 1)">Prev</button>
+        <button class="secondary" [disabled]="r.page >= totalPages()" (click)="goToPage(r.page + 1)">Next</button>
+      </div>
+    }
+  }
+</div>

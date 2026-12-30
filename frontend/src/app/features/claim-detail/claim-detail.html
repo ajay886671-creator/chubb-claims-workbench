@@ -1,0 +1,239 @@
+<a routerLink="/claims" class="back">← Back to claims</a>
+
+@if (loading()) {
+  <div class="card empty-state">Loading claim…</div>
+} @else if (error(); as err) {
+  <div class="error-banner">{{ err }}</div>
+} @else if (claim(); as c) {
+  <div class="page-header">
+    <div>
+      <h1>{{ c.claimNumber }} <span class="badge status-{{ c.status }}">{{ c.status }}</span></h1>
+      <p>{{ c.description }}</p>
+    </div>
+    <div class="header-actions">
+      <span class="badge type">{{ c.claimType }}</span>
+      <span class="badge priority-{{ c.priority }}">{{ c.priority }}</span>
+      <span class="badge">{{ marketLabels[c.market] }}</span>
+    </div>
+  </div>
+
+  @if (notice(); as n) {
+    <div class="success-banner">{{ n }}</div>
+  }
+  @if (actionError(); as e) {
+    <div class="error-banner">{{ e }}</div>
+  }
+
+  @if (!isTerminal()) {
+    <div class="card action-bar">
+      <div class="action-group">
+        <label>Move to status</label>
+        <select [(ngModel)]="selectedStatus">
+          <option value="">Select…</option>
+          @for (s of c.allowedNextStatuses; track s) {
+            <option [value]="s">{{ s }}</option>
+          }
+        </select>
+        <input
+          type="text"
+          placeholder="Reason / note (optional)"
+          [(ngModel)]="statusNote"
+        />
+        <button class="primary" [disabled]="!selectedStatus" (click)="submitStatusChange()">
+          Update Status
+        </button>
+      </div>
+      <div class="action-group note">
+        <label>Add note</label>
+        <input type="text" placeholder="Add a note to the timeline…" [(ngModel)]="noteText" />
+        <button class="secondary" [disabled]="!noteText.trim()" (click)="submitNote()">Add</button>
+      </div>
+    </div>
+  } @else {
+    <div class="card terminal-note">
+      This claim is <strong>{{ c.status }}</strong> — no further status changes are permitted.
+    </div>
+  }
+
+  <div class="tabs">
+    <button [class.active]="activeTab() === 'overview'" (click)="activeTab.set('overview')">Overview</button>
+    <button [class.active]="activeTab() === 'documents'" (click)="activeTab.set('documents')">
+      Documents ({{ c.documents.length }})
+    </button>
+    <button [class.active]="activeTab() === 'messages'" (click)="activeTab.set('messages')">
+      Repairer Messages ({{ c.messages.length }})
+    </button>
+    <button [class.active]="activeTab() === 'timeline'" (click)="activeTab.set('timeline')">
+      Timeline ({{ c.events.length }})
+    </button>
+  </div>
+
+  @if (activeTab() === 'overview') {
+    <div class="detail-grid">
+      <div class="card">
+        <h2>Claim Details</h2>
+        <dl class="info-list">
+          <dt>Claim type</dt><dd>{{ c.claimType }}</dd>
+          <dt>Loss date</dt><dd>{{ date(c.lossDate) }}</dd>
+          <dt>Reported</dt><dd>{{ date(c.reportedDate) }}</dd>
+          <dt>Days open</dt><dd>{{ c.daysOpen }}</dd>
+          <dt>Currency</dt><dd>{{ c.currency }}</dd>
+          <dt>Closed</dt><dd>{{ c.closedAt ? date(c.closedAt) : '—' }}</dd>
+        </dl>
+
+        <h2 class="mt">Financials</h2>
+        <dl class="info-list">
+          <dt>Amount claimed</dt><dd class="amount">{{ money(c.claimAmount) }}</dd>
+          <dt>Reserve</dt>
+          <dd>
+            <input class="inline-num" type="number" [(ngModel)]="editReserve" [disabled]="isTerminal()" />
+          </dd>
+          <dt>Approved</dt>
+          <dd>
+            <input class="inline-num" type="number" [(ngModel)]="editApproved" [disabled]="isTerminal()" />
+          </dd>
+        </dl>
+        @if (!isTerminal()) {
+          <button class="secondary mt" (click)="saveFinancials()">Save financials</button>
+        }
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Claimant</h2>
+          <dl class="info-list">
+            <dt>Name</dt><dd>{{ c.claimant.fullName }}</dd>
+            <dt>Email</dt><dd>{{ c.claimant.email }}</dd>
+            <dt>Phone</dt><dd>{{ c.claimant.phone ?? '—' }}</dd>
+            <dt>Address</dt>
+            <dd>
+              {{ c.claimant.address ?? '—' }}<br />
+              {{ c.claimant.city ?? '' }} {{ c.claimant.postalCode ?? '' }}<br />
+              {{ c.claimant.country }}
+            </dd>
+          </dl>
+        </div>
+
+        <div class="card mt">
+          <h2>Policy</h2>
+          <dl class="info-list">
+            <dt>Policy no.</dt><dd>{{ c.policy.policyNumber }}</dd>
+            <dt>Type</dt><dd>{{ c.policy.policyType }}</dd>
+            <dt>Coverage</dt><dd class="amount">{{ money(c.policy.coverageLimit) }}</dd>
+            <dt>Premium</dt><dd class="amount">{{ money(c.policy.premium) }}</dd>
+            <dt>Valid</dt><dd>{{ date(c.policy.startDate) }} – {{ date(c.policy.endDate) }}</dd>
+          </dl>
+        </div>
+
+        <div class="card mt">
+          <h2>Assignment</h2>
+          <dl class="info-list">
+            <dt>Adjuster</dt>
+            <dd>
+              <select [(ngModel)]="editAdjusterId" [disabled]="isTerminal()">
+                @for (a of adjustersForSelect(); track a.id) {
+                  <option [ngValue]="a.id">{{ a.fullName }}</option>
+                }
+              </select>
+            </dd>
+            <dt>Priority</dt>
+            <dd>
+              <select [(ngModel)]="editPriority" [disabled]="isTerminal()">
+                @for (p of priorities(); track p) {
+                  <option [value]="p">{{ p }}</option>
+                }
+              </select>
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (activeTab() === 'documents') {
+    <div class="card">
+      <div class="doc-header">
+        <h2>Claim Documents</h2>
+        <label class="upload-btn">
+          {{ uploading() ? 'Uploading…' : 'Upload document' }}
+          <input type="file" hidden (change)="onFileSelected($event)" [disabled]="uploading()" />
+        </label>
+      </div>
+      @if (c.documents.length === 0) {
+        <div class="empty-state">No documents attached yet.</div>
+      } @else {
+        <table class="data">
+          <thead>
+            <tr><th>File</th><th>Type</th><th>Size</th><th>Uploaded by</th><th>Uploaded</th><th></th></tr>
+          </thead>
+          <tbody>
+            @for (d of c.documents; track d.id) {
+              <tr>
+                <td>{{ d.fileName }}</td>
+                <td class="small muted">{{ d.contentType }}</td>
+                <td>{{ fileSize(d.sizeBytes) }}</td>
+                <td>{{ d.uploadedBy }}</td>
+                <td>{{ dateTime(d.uploadedAt) }}</td>
+                <td><a [href]="d.downloadUrl" target="_blank">Download</a></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  }
+
+  @if (activeTab() === 'messages') {
+    <div class="card">
+      <h2>Repairer Communication</h2>
+      <div class="messages">
+        @for (m of c.messages; track m.id) {
+          <div class="message" [class.outbound]="m.direction === 'Outbound'">
+            <div class="meta">
+              <strong>{{ m.authorName }}</strong>
+              @if (m.repairerCompany) { · {{ m.repairerCompany }} }
+              · {{ dateTime(m.sentAt) }} · {{ m.direction }}
+            </div>
+            <div class="body">{{ m.body }}</div>
+          </div>
+        } @empty {
+          <div class="empty-state">No messages yet.</div>
+        }
+      </div>
+
+      <div class="compose">
+        <div class="compose-row">
+          <select [(ngModel)]="messageDirection">
+            <option value="Outbound">To repairer</option>
+            <option value="Inbound">From repairer</option>
+          </select>
+          <input
+            type="text"
+            placeholder="Repairer company (optional)"
+            [(ngModel)]="repairerCompany"
+          />
+        </div>
+        <textarea [(ngModel)]="messageText" placeholder="Write a message to the partner repairer…"></textarea>
+        <div>
+          <button class="primary" [disabled]="!messageText.trim()" (click)="submitMessage()">
+            Send message
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (activeTab() === 'timeline') {
+    <div class="card">
+      <h2>Activity Timeline</h2>
+      <div class="timeline">
+        @for (e of c.events; track e.id) {
+          <div class="timeline-item">
+            <div class="meta">{{ dateTime(e.occurredAt) }} · {{ e.actor }} · {{ e.type }}</div>
+            <div>{{ e.description }}</div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+}
