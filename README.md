@@ -125,7 +125,7 @@ Server=(localdb)\MSSQLLocalDB;Database=ChubbClaimsWorkbench;Trusted_Connection=T
 
 ```bash
 cd backend
-dotnet test ChubbClaimsWorkbench.sln   # 21 tests covering the status machine and service layer
+dotnet test ChubbClaimsWorkbench.sln   # 25 tests covering the status machine, service layer and FX conversion
 ```
 
 ---
